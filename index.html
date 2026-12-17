@@ -60,8 +60,16 @@ a.subject:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,
 .bar { display:block; height:6px; border-radius:3px; background:var(--rule); overflow:hidden; margin:4px 0 2px; }
 .bar span { display:block; height:100%; background:var(--red); }
 .go { margin-top:auto; padding-top:10px; font:600 15px Inter, sans-serif; color:var(--link); }
-.subject.later { border-style:dashed; background:transparent; justify-content:center; min-height:220px; }
-.subject.later .info { justify-content:center; }
+/* "Coming later" card: a blank notebook page waiting to be written, text at the top */
+.subject.later { position:relative; border-style:dashed; min-height:220px;
+  background:var(--card) repeating-linear-gradient(to bottom, transparent 0 31px, rgba(120,140,170,.16) 31px 32px);
+  background-position:0 0; }
+.subject.later::before { content:""; position:absolute; top:0; bottom:0; left:30px; width:5px;
+  border-left:1.5px solid rgba(201,83,59,.55); border-right:1.5px solid rgba(201,83,59,.55); }
+.subject.later .info { justify-content:flex-start; gap:0; padding:32px 24px 20px 54px; position:relative; }
+/* text sits on the ruled lines: every line of it is one 32px rule tall */
+.subject.later .hand, .subject.later h3, .subject.later p { line-height:32px; margin:0; }
+.subject.later .hand { margin-top:-6px; margin-bottom:6px; }
 .subject.later h3 { font-size:20px; }
 .hand { font:500 24px/1 Caveat, cursive; color:var(--link); }
 
