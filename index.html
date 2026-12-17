@@ -44,7 +44,8 @@ h1,h2,h3,.kicker,.btn,.stat { font-family:Inter, system-ui, sans-serif; }
 .btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
 .hero .btn:not(.primary) { color:var(--cream); border-color:#5a4a37; }
 .btn:hover { filter:brightness(1.1); }
-.btns { display:flex; flex-wrap:wrap; gap:10px; }
+.btns { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.aside { font:500 25px/1 Caveat, cursive; color:rgba(214,98,72,.9); transform:rotate(-2deg); margin-left:10px; white-space:nowrap; }
 
 main.wrap { padding-top:48px; padding-bottom:16px; }
 h2 { font-size:22px; font-weight:800; margin:0 0 20px; }
@@ -60,6 +61,16 @@ a.subject:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,
 .bar { display:block; height:6px; border-radius:3px; background:var(--rule); overflow:hidden; margin:4px 0 2px; }
 .bar span { display:block; height:100%; background:var(--red); }
 .go { margin-top:auto; padding-top:10px; font:600 15px Inter, sans-serif; color:var(--link); }
+.subject .about, .subject .progress { display:flex; flex-direction:column; gap:6px; }
+.subject .progress { margin-top:auto; }
+/* While there is one subject, its card spans two columns: picture on top, description left, progress right */
+@media (min-width:900px) {
+  .subjects { grid-template-columns:2fr 1fr; }
+  .subject.featured img { aspect-ratio:64/22; }
+  .subject.featured .info { flex-direction:row; gap:32px; padding:22px 26px 24px; }
+  .subject.featured .about { flex:1.4; }
+  .subject.featured .progress { flex:1; margin-top:0; justify-content:flex-end; padding-bottom:2px; }
+}
 /* "Coming later" card: a blank notebook page waiting to be written, text at the top */
 .subject.later { position:relative; border-style:dashed; min-height:220px;
   background:var(--card) repeating-linear-gradient(to bottom, transparent 0 31px, rgba(120,140,170,.16) 31px 32px);
@@ -75,21 +86,22 @@ a.subject:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,
 
 footer { border-top:1px solid var(--rule); margin-top:48px; padding:24px 0 40px; font-size:15px; color:var(--muted); }
 footer a { color:inherit; }
-@media (max-width:560px) { .hero .wrap { padding-left:48px; padding-top:52px; padding-bottom:48px; } .hero::after { left:18px; } }
+@media (max-width:560px) { .aside { display:none; } .hero .wrap { padding-left:48px; padding-top:52px; padding-bottom:48px; } .hero::after { left:18px; } }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="note" style="right:calc(50% + 596px);top:92px;transform:rotate(-4deg)">why does<br>this matter?</div>
   <div class="note r" style="right:calc(50% + 606px);top:196px;transform:rotate(3deg)">primary<br>source ✓</div>
-  <div class="note" style="left:calc(50% + 430px);top:100px;transform:rotate(4deg)">see ch. 3 →</div>
-  <div class="note r" style="left:calc(50% + 470px);top:176px;transform:rotate(-3deg)">key idea!</div>
+  <div class="note r" style="left:calc(50% + 470px);top:150px;transform:rotate(-3deg)">key idea!</div>
+  <div class="note" style="left:calc(50% + 410px);bottom:34px;transform:rotate(3deg)">pick a subject ↓</div>
   <div class="wrap">
     <div class="kicker">Textbooks, told as documentaries</div>
     <h1>Margin<span class="circled">Notes<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M185.8 33.6 L187.4 36.7 L188.4 39.8 L188.8 43.0 L188.5 46.1 L187.8 49.2 L186.5 52.3 L184.8 55.3 L182.7 58.2 L180.2 61.0 L177.4 63.7 L174.3 66.4 L170.9 68.9 L167.2 71.4 L163.2 73.8 L158.9 76.1 L154.4 78.3 L149.5 80.4 L144.3 82.3 L138.8 84.1 L133.0 85.7 L126.9 87.1 L120.6 88.4 L114.1 89.3 L107.4 90.1 L100.6 90.5 L93.7 90.7 L86.8 90.6 L80.0 90.2 L73.3 89.6 L66.7 88.7 L60.4 87.5 L54.3 86.1 L48.6 84.5 L43.1 82.6 L38.1 80.6 L33.4 78.4 L29.1 76.1 L25.2 73.6 L21.7 70.9 L18.7 68.2 L16.1 65.3 L14.1 62.4 L12.5 59.4 L11.5 56.3 L11.1 53.2 L11.2 50.1 L11.8 47.0 L13.0 43.9 L14.8 40.9 L17.2 37.9 L20.0 35.1 L23.4 32.4 L27.2 29.8 L31.4 27.3 L36.0 25.0 L41.0 22.9 L46.2 21.0 L51.6 19.2 L57.3 17.6 L63.1 16.2 L69.1 14.9 L75.3 13.8 L81.5 12.8 L87.9 12.0 L94.3 11.4 L100.9 11.0 L107.6 10.7 L114.3 10.6 L121.0 10.8 L127.8 11.1 L134.5 11.7 L141.1 12.6 L147.6 13.8 L153.8 15.2 L159.6 16.9 L165.1 18.8 L170.2 21.0 L174.7 23.5 L178.6 26.1 L181.9 28.9 L184.6 31.9 L186.6 34.9 L187.9 38.0 L188.6 41.2 L188.7 44.3 L188.3 47.5 L187.7 50.6 L186.6 53.6 L185.1 56.6 L183.2 59.6"/></svg></span></h1>
     <p class="tag">Free, open textbooks brought to life, one chapter at a time. Every chapter gets a documentary-style video and a printable study guide.</p>
     <div class="btns">
       <a class="btn primary" href="https://www.youtube.com/channel/UCAHvEdP9hq68DnYz4_PdyZA" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>YouTube channel</a>
+      <span class="aside">&larr; every video, free</span>
     </div>
   </div>
 </header>
@@ -98,15 +110,20 @@ footer a { color:inherit; }
   <h2>Subjects</h2>
   <div class="subjects">
     <!-- One card per subject. Each subject is its own repository, served at /<repo-name>/. -->
-    <a class="subject" href="us-history/" data-stats="us-history/subject.json">
+    <!-- "featured" makes the card wide while U.S. History is the only subject; drop the class when a second subject arrives. -->
+    <a class="subject featured" href="us-history/" data-stats="us-history/subject.json">
       <img src="img/us-history.jpg" alt="Details from Queen Elizabeth's Armada portrait, Washington Crossing the Delaware, American Progress, and a cotton levee" loading="lazy">
       <div class="info">
-        <span class="kicker">OpenStax &middot; U.S. History</span>
-        <h3>U.S. History</h3>
-        <p>From the first Americans to the present, in 32 chapters. Each video runs about 45 minutes and can stand in for a lecture.</p>
-        <span class="stat" data-line>Videos and study guides, chapter by chapter</span>
-        <span class="bar" aria-hidden="true"><span data-bar style="width:0"></span></span>
-        <span class="go">See every chapter &rarr;</span>
+        <div class="about">
+          <span class="kicker">OpenStax &middot; U.S. History</span>
+          <h3>U.S. History</h3>
+          <p>From the first Americans to the present, in 32 chapters. Each video runs about 45 minutes and can stand in for a lecture.</p>
+        </div>
+        <div class="progress">
+          <span class="stat" data-line>Videos and study guides, chapter by chapter</span>
+          <span class="bar" aria-hidden="true"><span data-bar style="width:0"></span></span>
+          <span class="go">See every chapter &rarr;</span>
+        </div>
       </div>
     </a>
     <div class="subject later">
